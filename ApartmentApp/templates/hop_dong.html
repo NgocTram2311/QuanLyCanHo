@@ -1,0 +1,28 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: lập và gia hạn hợp đồng #}
+{%block title%}Hợp đồng{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">HỢP ĐỒNG</h3>
+<form onsubmit="addHopDong(this); return false" class="card card-body mb-3">
+<h5>Lập hợp đồng</h5>
+<label class="form-label">Khách thuê</label>
+<select name="khach_thue_id" class="form-select">{%for k in tenants%}<option value="{{k.id}}">{{k.name}} - {{k.cccd}}</option>{%endfor%}</select>
+<label class="form-label mt-2">Căn hộ trống</label>
+<select name="can_ho_id" class="form-select">{%for r in rooms%}<option value="{{r.id}}">{{r.name}}</option>{%endfor%}</select>
+<label class="form-label mt-2">Ngày bắt đầu</label>
+<input type="date" name="ngay_bat_dau" class="form-control" >
+<label class="form-label mt-2">Ngày kết thúc</label>
+<input type="date" name="ngay_ket_thuc" class="form-control" >
+<label class="form-label mt-2">Tiền cọc</label>
+<input type="number" name="tien_coc" class="form-control" >
+<label class="form-label mt-2">Chỉ số điện đầu</label>
+<input type="number" name="chi_so_dien_dau" class="form-control" >
+<label class="form-label mt-2">Chỉ số nước đầu</label>
+<input type="number" name="chi_so_nuoc_dau" class="form-control" >
+<button class="btn btn-primary mt-3">Xác nhận</button>
+</form>
+<table class="table"><tr><th>Mã</th><th>Căn hộ</th><th>Khách</th><th>Hết hạn</th><th></th></tr>
+{%for h in contracts%}<tr><td>{{h.id}}</td><td>{{h.can_ho.name}}</td><td>{{h.khach_thue.name}}</td><td>{{h.ngay_ket_thuc.strftime('%d/%m/%Y')}}</td>
+<td><form onsubmit="giaHan({{h.id}}, this); return false" class="d-flex gap-1"><input type="date" name="ngay_ket_thuc" class="form-control form-control-sm"><button class="btn btn-warning btn-sm">Gia hạn</button></form></td></tr>{%endfor%}
+</table>
+{%endblock%}

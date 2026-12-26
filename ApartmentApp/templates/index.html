@@ -1,0 +1,27 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: danh sách căn hộ #}
+{%block title%}Danh sách căn hộ{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">DANH SÁCH CĂN HỘ</h3>
+<form class="d-flex mb-3">
+    <input name="q" class="form-control me-2" placeholder="Tên căn hộ...">
+    <button class="btn btn-primary">Tìm</button>
+</form>
+<div class="row">
+    {%for r in rooms%}
+    <div class="col-md-3 mb-3">
+        <div class="card card-body">
+            <h5>{{r.name}}</h5>
+            <div>{{r.dien_tich}} m² - {{"{:,}".format(r.gia_thue)}} VND</div>
+            {%if r.trang_thai.name == 'CON_TRONG'%}
+            <span class="badge bg-success">CÒN TRỐNG</span>
+            {%else%}
+            <span class="badge bg-secondary">ĐANG CHO THUÊ</span>
+            {%endif%}
+        </div>
+    </div>
+    {%else%}
+    <p>Chưa có căn hộ</p>
+    {%endfor%}
+</div>
+{%endblock%}

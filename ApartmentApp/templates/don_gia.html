@@ -1,0 +1,14 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: Cấu hình đơn giá #}
+{%block title%}Cấu hình đơn giá{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">CẤU HÌNH ĐƠN GIÁ</h3>
+<form onsubmit="save('/api/don-gia', 'post', this); return false" class="row g-2 mb-3">
+<div class="col"><input name="don_gia_dien" type="number" class="form-control" placeholder="Giá điện / kWh"></div>
+<div class="col"><input name="don_gia_nuoc" type="number" class="form-control" placeholder="Giá nước / m³"></div>
+<div class="col"><input name="phi_dich_vu" type="number" class="form-control" placeholder="Phí dịch vụ"></div>
+<div class="col"><button class="btn btn-success">Áp dụng giá mới</button></div></form>
+<table class="table"><tr><th>Ngày áp dụng</th><th>Điện</th><th>Nước</th><th>Dịch vụ</th><th></th></tr>
+{%for p in prices%}<tr><td>{{p.created_date.strftime('%d/%m/%Y %H:%M')}}</td><td>{{p.don_gia_dien}}</td><td>{{p.don_gia_nuoc}}</td><td>{{p.phi_dich_vu}}</td>
+<td>{%if loop.first%}<span class="badge bg-success">Đang áp dụng</span>{%endif%}</td></tr>{%endfor%}</table>
+{%endblock%}

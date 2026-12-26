@@ -1,0 +1,17 @@
+{%extends 'layout/base.html'%}
+{# Giao diện: Quản lý căn hộ #}
+{%block title%}Quản lý căn hộ{%endblock%}
+{%block content%}
+<h3 class="text-info text-center">QUẢN LÝ CĂN HỘ</h3>
+<form class="d-flex mb-3"><input name="q" class="form-control me-2" placeholder="Tên căn hộ"><button class="btn btn-primary">Tìm</button></form>
+<form onsubmit="save('/api/can-ho', 'post', this); return false" class="row g-2 mb-3">
+<div class="col"><input name="name" type="text" class="form-control" placeholder="Tên căn hộ"></div>
+<div class="col"><input name="dien_tich" type="number" class="form-control" placeholder="Diện tích m²"></div>
+<div class="col"><input name="gia_thue" type="number" class="form-control" placeholder="Giá thuê"></div>
+<div class="col"><button class="btn btn-success">Thêm căn hộ</button></div></form>
+<table class="table"><tr><th>Tên</th><th>Diện tích</th><th>Giá thuê</th><th>Trạng thái</th><th></th></tr>
+{%for r in rooms%}<tr><td><input form="f{{r.id}}" name="name" type="text" value="{{r.name}}" class="form-control form-control-sm"></td><td><input form="f{{r.id}}" name="dien_tich" type="number" value="{{r.dien_tich|int}}" class="form-control form-control-sm"></td><td><input form="f{{r.id}}" name="gia_thue" type="number" value="{{r.gia_thue}}" class="form-control form-control-sm"></td><td>{{'Còn trống' if r.trang_thai.name == 'CON_TRONG' else 'Đang cho thuê'}}</td>
+<td><form id="f{{r.id}}" onsubmit="save('/api/can-ho/{{r.id}}', 'put', this); return false">
+<button class="btn btn-warning btn-sm">Sửa</button>
+<button type="button" class="btn btn-danger btn-sm" onclick="if (confirm('Xóa căn hộ?')) save('/api/can-ho/{{r.id}}', 'delete')">Xóa</button></form></td></tr>{%endfor%}</table>
+{%endblock%}

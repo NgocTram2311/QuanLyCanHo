@@ -1,0 +1,26 @@
+{# Giao diện: menu #}
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">CĂN HỘ MINI</a>
+        <ul class="navbar-nav me-auto">
+            {%if current_user.is_authenticated and current_user.role.name == 'QUANLY'%}
+            <li class="nav-item"><a class="nav-link" href="/can-ho">Căn hộ</a></li>
+            <li class="nav-item"><a class="nav-link" href="/khach-thue">Khách thuê</a></li>
+            <li class="nav-item"><a class="nav-link" href="/don-gia">Đơn giá</a></li>
+            <li class="nav-item"><a class="nav-link" href="/hop-dong">Hợp đồng</a></li>
+            <li class="nav-item"><a class="nav-link" href="/thanh-ly">Thanh lý</a></li>
+            <li class="nav-item"><a class="nav-link" href="/hoa-don">Hóa đơn &amp; thanh toán</a></li>
+            <li class="nav-item"><a class="nav-link" href="/thong-ke">Thống kê</a></li>
+            {%elif current_user.is_authenticated%}
+            <li class="nav-item"><a class="nav-link" href="/hoa-don-cua-toi">Hóa đơn của tôi</a></li>
+            {%endif%}
+        </ul>
+        {%if current_user.is_authenticated%}
+        <a class="navbar-text me-2" href="/tai-khoan">Chào {{current_user.name}}!</a>
+        <a class="btn btn-outline-light" href="/logout">Đăng xuất</a>
+        {%else%}
+        <a class="btn btn-outline-light me-2" href="/login">Đăng nhập</a>
+        <a class="btn btn-primary" href="/register">Đăng ký</a>
+        {%endif%}
+    </div>
+</nav>
